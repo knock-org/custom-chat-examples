@@ -50,7 +50,7 @@ You need your Knock tag on the site and a magic link ID from Knock.
     "agentName": "Acme AI"
   }
 </script>
-<script type="module" src="https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.4.0/eagle/src/loader.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.5.0/eagle/src/loader.js"></script>
 ```
 
 Publish. The eagle's launcher shows at the bottom right of every page.
@@ -76,7 +76,7 @@ Without the JSON, start it from your own module:
 
 ```html
 <script type="module">
-  import { startEagle } from 'https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.4.0/eagle/src/loader.js';
+  import { startEagle } from 'https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.5.0/eagle/src/loader.js';
   startEagle({ magicLinkId: 'YOUR_MAGIC_LINK_ID', brandName: 'Acme' });
 </script>
 ```

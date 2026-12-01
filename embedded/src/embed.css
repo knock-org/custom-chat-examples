@@ -1,0 +1,514 @@
+/*
+ * The embedded chat. It fills the element it is drawn in (data-knock-embed): give that element a height. Restyle it
+ * with the variables on .kn-embed (README.md, "Style it"). Everything is scoped under .kn-embed, and the resets below
+ * keep a site's global styles out of it.
+ */
+:root {
+  --kn-embed-loaded: 1; /* the script checks this to know the stylesheet is on the page */
+}
+.kn-embed {
+  --kn-embed-font: inherit;
+  --kn-embed-surface: #ffffff;
+  --kn-embed-raised: #f3f4f6;
+  --kn-embed-line: #e5e7eb;
+  --kn-embed-fg: #0f1222;
+  --kn-embed-muted: #6b7080;
+  --kn-embed-accent: #3252ff;
+  --kn-embed-accent-fg: #ffffff;
+  --kn-embed-tint: color-mix(in srgb, var(--kn-embed-accent) 10%, var(--kn-embed-surface));
+  --kn-embed-ring: color-mix(in srgb, var(--kn-embed-accent) 55%, transparent);
+  --kn-embed-error: #dc2626;
+  --kn-embed-radius: 16px;
+}
+.kn-embed[data-theme='dark'] {
+  --kn-embed-surface: #15161c;
+  --kn-embed-raised: #23252e;
+  --kn-embed-line: #2e313b;
+  --kn-embed-fg: #f2f3f7;
+  --kn-embed-muted: #9a9fb0;
+  --kn-embed-accent: #7088ff;
+  --kn-embed-accent-fg: #0b0d1a;
+  --kn-embed-tint: color-mix(in srgb, var(--kn-embed-accent) 20%, var(--kn-embed-surface));
+  --kn-embed-error: #f87171;
+}
+@media (prefers-color-scheme: dark) {
+  .kn-embed[data-theme='auto'] {
+    --kn-embed-surface: #15161c;
+    --kn-embed-raised: #23252e;
+    --kn-embed-line: #2e313b;
+    --kn-embed-fg: #f2f3f7;
+    --kn-embed-muted: #9a9fb0;
+    --kn-embed-accent: #7088ff;
+    --kn-embed-accent-fg: #0b0d1a;
+    --kn-embed-tint: color-mix(in srgb, var(--kn-embed-accent) 20%, var(--kn-embed-surface));
+    --kn-embed-error: #f87171;
+  }
+}
+
+/* Resets: a site's global styles (Webflow's normalize, "All buttons", "All paragraphs") stop here. */
+.kn-embed,
+.kn-embed * {
+  box-sizing: border-box;
+}
+:where(.kn-embed) :is(button, textarea, h2, p, ol, ul, li, img, svg, a, code, strong) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: none;
+  max-width: none;
+}
+:where(.kn-embed) button {
+  appearance: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+:where(.kn-embed) [hidden] {
+  display: none !important;
+}
+
+/* The chat fills its element; an element with no height gets one. */
+[data-knock-embed]:empty,
+[data-knock-embed]:has(> .kn-embed) {
+  min-height: 480px;
+}
+.kn-embed {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: inherit;
+  overflow: hidden;
+  border-radius: var(--kn-embed-radius);
+  background: var(--kn-embed-surface);
+  box-shadow: inset 0 0 0 1px var(--kn-embed-line);
+  color: var(--kn-embed-fg);
+  font-family: var(--kn-embed-font);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+
+.kn-embed__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--kn-embed-line);
+}
+.kn-embed__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--kn-embed-tint);
+  color: var(--kn-embed-accent);
+  box-shadow: 0 0 0 1px var(--kn-embed-line);
+}
+.kn-embed__mark img,
+.kn-embed__mark .kn-embed__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+}
+.kn-embed__head-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.kn-embed__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:where(.kn-embed) .kn-embed__title {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kn-embed__test {
+  padding-inline: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kn-embed-accent) 14%, transparent);
+  color: var(--kn-embed-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.kn-embed__sub {
+  overflow: hidden;
+  color: var(--kn-embed-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kn-embed__continued {
+  flex: none;
+  font-size: 12.5px;
+}
+:where(.kn-embed) .kn-embed__continued-link {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--kn-embed-tint);
+  color: var(--kn-embed-accent);
+  font-weight: 600;
+}
+.kn-embed__continued-text {
+  color: var(--kn-embed-muted);
+}
+
+/* The thread. */
+.kn-embed__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 16px 12px;
+  scrollbar-width: thin;
+}
+.kn-embed__log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+.kn-embed__msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.kn-embed__msg[data-first] {
+  margin-top: 12px;
+}
+.kn-embed__log > li:first-child {
+  margin-top: 0;
+}
+.kn-embed__msg[data-author='visitor'] {
+  align-items: flex-end;
+}
+.kn-embed__msg[data-status='sending'] {
+  opacity: 0.6;
+}
+.kn-embed__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.kn-embed__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--kn-embed-tint);
+  color: var(--kn-embed-accent);
+  box-shadow: 0 0 0 1px var(--kn-embed-line);
+  object-fit: cover;
+}
+.kn-embed__avatar--initials {
+  background: var(--kn-embed-raised);
+  color: var(--kn-embed-fg);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.kn-embed__tag {
+  padding-inline: 5px;
+  border-radius: 5px;
+  background: var(--kn-embed-raised);
+  color: var(--kn-embed-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  line-height: 16px;
+}
+.kn-embed__body,
+.kn-embed__bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+  font-size: 14.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.kn-embed__body {
+  padding-inline-start: 30px;
+}
+.kn-embed__bubble {
+  max-width: 82%;
+  padding: 9px 14px;
+  border-radius: 18px;
+  border-end-end-radius: 6px;
+  background: var(--kn-embed-tint);
+}
+.kn-embed__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+:where(.kn-embed) .kn-embed__text ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+:where(.kn-embed) .kn-embed__text strong {
+  font-weight: 700;
+}
+:where(.kn-embed) .kn-embed__text code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--kn-embed-raised);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+}
+:where(.kn-embed) .kn-embed__text a {
+  color: var(--kn-embed-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.kn-embed__image {
+  max-width: min(100%, 320px);
+  max-height: 180px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--kn-embed-line);
+}
+.kn-embed__image-off {
+  align-self: flex-start;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--kn-embed-raised);
+  color: var(--kn-embed-muted);
+  font-size: 13px;
+}
+.kn-embed__actions,
+.kn-embed__starters,
+.kn-embed__apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kn-embed__starters {
+  margin-top: 14px;
+}
+:where(.kn-embed) :is(.kn-embed__action, .kn-embed__starter, .kn-embed__app) {
+  min-height: 34px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: var(--kn-embed-surface);
+  box-shadow: inset 0 0 0 1px var(--kn-embed-line);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition:
+    box-shadow 150ms ease,
+    color 150ms ease,
+    scale 200ms cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+:where(.kn-embed) .kn-embed__starter {
+  font-weight: 500;
+  text-align: start;
+}
+.kn-embed :is(.kn-embed__action, .kn-embed__starter, .kn-embed__app):hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--kn-embed-accent);
+  color: var(--kn-embed-accent);
+}
+.kn-embed :is(.kn-embed__action, .kn-embed__starter, .kn-embed__app):active:not(:disabled) {
+  scale: 0.96;
+}
+.kn-embed :is(.kn-embed__action[data-primary], .kn-embed__app--primary) {
+  background: var(--kn-embed-accent);
+  box-shadow: none;
+  color: var(--kn-embed-accent-fg);
+}
+.kn-embed :is(.kn-embed__action[data-primary], .kn-embed__app--primary):hover {
+  box-shadow: none;
+  color: var(--kn-embed-accent-fg);
+}
+.kn-embed__app:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.kn-embed :is(button, a, textarea):focus-visible {
+  outline: 2px solid var(--kn-embed-ring);
+  outline-offset: 2px;
+}
+.kn-embed__failed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--kn-embed-error);
+  font-size: 12px;
+}
+:where(.kn-embed) .kn-embed__retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kn-embed-error) 10%, transparent);
+  font-weight: 600;
+}
+.kn-embed__edited {
+  color: var(--kn-embed-muted);
+  font-size: 11px;
+}
+.kn-embed__note-row {
+  display: flex;
+  justify-content: center;
+  margin-block: 12px 2px;
+}
+.kn-embed__joined {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--kn-embed-raised);
+  color: var(--kn-embed-muted);
+  font-size: 12px;
+}
+:where(.kn-embed) :is(.kn-embed__typing, .kn-embed__waiting) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--kn-embed-muted);
+  font-size: 12.5px;
+}
+.kn-embed__typing {
+  margin-top: 12px;
+}
+.kn-embed__dots {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--kn-embed-accent);
+}
+.kn-embed__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: kn-embed-dot 1s ease-in-out infinite;
+}
+.kn-embed__dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.kn-embed__dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes kn-embed-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  40% {
+    opacity: 1;
+    translate: 0 -3px;
+  }
+}
+:where(.kn-embed) .kn-embed__notice {
+  padding-block: 24px;
+  color: var(--kn-embed-muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* Continue on Telegram or Slack, and what a tap said. */
+.kn-embed__apps {
+  flex: none;
+  align-items: center;
+  padding: 10px 16px 0;
+}
+:where(.kn-embed) .kn-embed__waiting {
+  width: 100%;
+}
+:where(.kn-embed) .kn-embed__note {
+  flex: none;
+  padding: 6px 16px 0;
+  color: var(--kn-embed-muted);
+  font-size: 12.5px;
+}
+
+/* The composer. 16px at least: iOS zooms the page into a smaller field on focus. */
+.kn-embed__composer {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 12px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 22px;
+  background: var(--kn-embed-surface);
+  box-shadow: inset 0 0 0 1px var(--kn-embed-line);
+}
+.kn-embed__composer:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--kn-embed-accent);
+}
+:where(.kn-embed) .kn-embed__input {
+  flex: 1;
+  min-height: 36px;
+  max-height: 140px;
+  padding: 7px 0;
+  border-radius: 0;
+  outline: none;
+  resize: none;
+  font-size: 16px;
+  line-height: 22px;
+}
+.kn-embed__input::placeholder {
+  color: var(--kn-embed-muted);
+  opacity: 1;
+}
+:where(.kn-embed) .kn-embed__send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--kn-embed-raised);
+  color: var(--kn-embed-muted);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.kn-embed__composer[data-has-text] .kn-embed__send {
+  background: var(--kn-embed-accent);
+  color: var(--kn-embed-accent-fg);
+}
+.kn-embed__send:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kn-embed *,
+  .kn-embed *::before,
+  .kn-embed *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

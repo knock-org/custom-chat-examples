@@ -1,0 +1,42 @@
+{
+  "name": "@knock-org/embedded-chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An embedded Knock chat: the whole headless contract, Continue on Telegram or Slack included, inside an element of your page.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./style.css": "./dist/embed.css"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.json --emitDeclarationOnly",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "esbuild": "0.25.0",
+    "react": "18.3.1",
+    "typescript": "5.6.3"
+  }
+}

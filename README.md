@@ -23,12 +23,17 @@ Knock runs the conversation: your AI agent, a rep who joins from Slack, booking 
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="ask-bar/"><img src="assets/ask-bar.gif" alt="The Ask bar: the Ask AI pill opens a prewritten answer, then a typed question goes to the Knock agent" width="100%" /></a>
       <h3><a href="ask-bar/">Ask bar</a></h3>
       A prompt bar at the foot of the page that grows into the chat. Buttons on your page open answers you wrote, at once. An "Ask AI" pill floats to any card you mark. What the visitor writes goes to the agent.
     </td>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
+      <a href="embedded/"><img src="assets/embedded.gif" alt="The embedded chat: a booking button, a rep who joins, Continue on Telegram" width="100%" /></a>
+      <h3><a href="embedded/">Embedded chat</a></h3>
+      The chat inside an element of your page. Everything the Knock chat does: booking, a rep who joins from Slack, Continue on Telegram or Slack with every result, retry, starters.
+    </td>
+    <td width="33%" valign="top">
       <a href="eagle/"><img src="assets/eagle.gif" alt="The Eagle: a mascot swoops over the page and talks with the visitor" width="100%" /></a>
       <h3><a href="eagle/">Eagle</a></h3>
       A mascot that swoops in over the page and talks with the visitor. The conversation is a caption card next to it. A rep who joins lands on its head as a small bird with a headset.
@@ -36,13 +41,15 @@ Knock runs the conversation: your AI agent, a rep who joins from Slack, booking 
   </tr>
 </table>
 
-| | [Ask bar](ask-bar/) | [Eagle](eagle/) |
-|---|---|---|
-| Feels like | Calm, part of the page | A brand moment, full screen |
-| Size | 11 KB script, 4 KB styles (gzip) | 250 KB of modules, 440 KB of art, loaded on intent |
-| On a site with the Knock tag | One script and a JSON config | One module script and a JSON config |
-| In React | `<AskBar knock={knock} client={client} />` | `startEagle({ knock, client })` |
-| Without Knock | Knock's test mode | Knock's test mode, or its own scripted demo |
+| | [Ask bar](ask-bar/) | [Embedded chat](embedded/) | [Eagle](eagle/) |
+|---|---|---|---|
+| Feels like | Calm, part of the page | A chat section of the page | A brand moment, full screen |
+| Where | A bar at the foot of the page | Inside a Div you place | Over the whole page |
+| Handoff (rep, booking, Telegram, Slack) | Yes | Yes, with every result and the wait | Yes |
+| Size | 11 KB script, 4 KB styles (gzip) | 6 KB script, 2 KB styles (gzip) | 250 KB of modules, 440 KB of art, loaded on intent |
+| On a site with the Knock tag | One script and a JSON config | A Div, one script and a JSON config | One module script and a JSON config |
+| In React | `<AskBar knock={knock} client={client} />` | `<KnockEmbed knock={knock} client={client} />` | `startEagle({ knock, client })` |
+| Without Knock | Knock's test mode | Knock's test mode | Knock's test mode, or its own scripted demo |
 
 More examples come here. Each one is a folder with its own README, its source, and a page in `examples/` to try it.
 
@@ -70,7 +77,7 @@ Both examples were tested on a live Webflow site (knock-ai.com, with its Knock t
 ### With Claude
 
 - **Customize.** [`AGENTS.md`](AGENTS.md) (and `CLAUDE.md`, which loads it) gives an agent the rules and the recipes: colors, answers, magic links, a new example. Point Claude Code at this repo and ask in plain words.
-- **Embed through the Webflow MCP.** The [Webflow MCP server](https://developers.webflow.com/mcp/reference/data/custom-code) adds inline site scripts of **2,000 characters at most**, and scripts only: no `<link>`, no JSON block. [`embed/`](embed/) has one script per example that fits (the Ask bar's is 804 characters, the Eagle's 504): the config, then a loader from a public URL. Long answers go in the Designer. Webflow's own API also takes a hosted script, with an SRI hash.
+- **Embed through the Webflow MCP.** The [Webflow MCP server](https://developers.webflow.com/mcp/reference/data/custom-code) adds inline site scripts of **2,000 characters at most**, and scripts only: no `<link>`, no JSON block. [`embed/`](embed/) has one script per example that fits (804 characters for the Ask bar, 756 for the embedded chat, 504 for the Eagle): the config, then a loader from a public URL. Long answers go in the Designer. Webflow's own API also takes a hosted script, with an SRI hash.
 - **What it needs.** A public URL for the files. While this repo is private, jsDelivr cannot serve it, so neither the MCP route nor the CDN links work yet.
 
 ## How the examples talk to Knock
@@ -109,10 +116,11 @@ Start from the example closest to what you want, or from nothing:
 ```bash
 python3 -m http.server 5179        # from the repo root
 # http://localhost:5179/ask-bar/examples/webflow.html
+# http://localhost:5179/embedded/examples/webflow.html
 # http://localhost:5179/eagle/examples/webflow.html
 ```
 
-In the example pages, put your tag ID in the Knock tag's URL and set `"test": true`. The Ask bar has a build: `cd ask-bar && npm install && npm run build`. Its `dist/` is in git, so a tag on jsDelivr serves it. The Eagle has no build: its `src/` is what the browser loads.
+In the example pages, put your tag ID in the Knock tag's URL and set `"test": true`. The Ask bar and the embedded chat have a build: `npm install && npm run build` in their folder. Its `dist/` is in git, so a tag on jsDelivr serves it. The Eagle has no build: its `src/` is what the browser loads.
 
 ## Links
 

@@ -11,7 +11,7 @@ window.KnockAskBarConfig = {
   },
 };
 (function (s) {
-  s.src = 'https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.4.0/ask-bar/dist/ask-bar.js';
+  s.src = 'https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.5.0/ask-bar/dist/ask-bar.js';
   s.defer = true;
   document.head.appendChild(s);
 })(document.createElement('script'));

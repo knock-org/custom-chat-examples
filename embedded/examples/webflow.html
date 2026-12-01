@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Embedded chat: Webflow example</title>
+
+    <!-- 1. Your Knock tag. A Webflow site that uses Knock already has it. -->
+    <script src="https://js.knock-ai.com/YOUR_TAG_ID.js" async></script>
+
+    <!-- The page itself: only for this example. -->
+    <style>
+      body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #0f1222; background: #f7f7fb; }
+      main { max-width: 1100px; margin: 0 auto; padding: 72px 24px 120px; display: grid; grid-template-columns: 1fr 440px; gap: 48px; align-items: start; }
+      @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+      .eyebrow { color: #3252ff; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; }
+      h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin: 12px 0 16px; }
+      .lead { font-size: 18px; color: #4b5064; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+      .ctas button { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 999px; border: 1px solid #d9dbe5; background: #fff; cursor: pointer; }
+      .ctas button.primary { background: #0f1222; color: #fff; border-color: #0f1222; }
+      .chat { height: 600px; position: sticky; top: 24px; box-shadow: 0 20px 50px -24px rgb(15 18 34 / 0.35); border-radius: 16px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <p class="eyebrow">Acme for revenue teams</p>
+        <h1>Talk to us, right here on the page.</h1>
+        <p class="lead">The chat lives inside the page. Our AI agent answers, a teammate can join from Slack, and you can book a meeting or continue on Telegram or Slack.</p>
+
+        <!-- 2. Buttons. data-knock-chat (+ data-knock-send) brings the chat into view. data-knock-chat-link picks a magic link by name. -->
+        <div class="ctas">
+          <button data-knock-chat data-knock-send="I'd like a demo.">Book a demo</button>
+          <button class="primary" data-knock-chat-link="sales">Talk to sales</button>
+        </div>
+      </section>
+
+      <!-- 3. Where the chat goes: in Webflow, a Div Block with the custom attribute data-knock-embed, and a height. -->
+      <div class="chat" data-knock-embed></div>
+    </main>
+
+    <!-- 4. The config. -->
+    <script type="application/json" id="knock-embed">
+      {
+        "magicLinkId": "YOUR_MAGIC_LINK_ID",
+        "brandName": "Acme",
+        "agentName": "Acme AI",
+        "title": "Acme",
+        "starters": ["What does Acme do?", "Can I see a demo?"],
+        "links": { "sales": "SALES_MAGIC_LINK_ID" }
+      }
+    </script>
+
+    <!-- 5. The script. It adds its own stylesheet. On your site: the jsDelivr URL from the README. -->
+    <script src="../dist/embed.js" defer></script>
+  </body>
+</html>

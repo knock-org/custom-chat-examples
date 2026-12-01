@@ -53,7 +53,7 @@ You need your Knock tag on the site (a site that uses Knock has it), and a magic
 **Site settings > Custom code > Footer code**. Paste this, and replace `YOUR_MAGIC_LINK_ID`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.4.0/ask-bar/dist/ask-bar.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.5.0/ask-bar/dist/ask-bar.css" />
 <script type="application/json" id="knock-ask-bar">
   {
     "magicLinkId": "YOUR_MAGIC_LINK_ID",
@@ -74,7 +74,7 @@ You need your Knock tag on the site (a site that uses Knock has it), and a magic
     }
   }
 </script>
-<script src="https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.4.0/ask-bar/dist/ask-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/knock-org/custom-chat-examples@v0.5.0/ask-bar/dist/ask-bar.js" defer></script>
 ```
 
 Publish. The bar shows at the foot of every page.
