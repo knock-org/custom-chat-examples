@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="360 370 280 300" width="280" height="300"><defs>
+<radialGradient id="gHead" cx="480" cy="300" r="620" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#fffdf8"/><stop offset=".45" stop-color="#fffaf1"/><stop offset=".8" stop-color="#f3e7d4"/><stop offset="1" stop-color="#e4d1b4"/></radialGradient>
+<linearGradient id="gBody" x1="0" y1="620" x2="0" y2="1300" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#9a6237"/><stop offset=".45" stop-color="#8a5530"/><stop offset="1" stop-color="#6a3d1f"/></linearGradient>
+<radialGradient id="gSclera" cx=".46" cy=".4" r=".62">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#fbf6ee"/><stop offset="1" stop-color="#eadfcd"/></radialGradient>
+<radialGradient id="gIris" cx=".5" cy=".55" r=".55">
+  <stop offset="0" stop-color="#a0612e"/><stop offset=".55" stop-color="#7a4520"/><stop offset="1" stop-color="#4a2711"/></radialGradient>
+<linearGradient id="gBill" x1="0" y1="392" x2="0" y2="575" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#ffd166"/><stop offset=".55" stop-color="#ffb43d"/><stop offset="1" stop-color="#f08c24"/></linearGradient>
+<linearGradient id="gJaw" x1="0" y1="540" x2="0" y2="610" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#f7a33a"/><stop offset="1" stop-color="#e4821f"/></linearGradient>
+<linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fffaf1"/><stop offset=".7" stop-color="#f4e9d7"/><stop offset="1" stop-color="#ead9bf"/></linearGradient>
+<radialGradient id="gBlush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9f86" stop-opacity=".55"/><stop offset="1" stop-color="#ff9f86" stop-opacity="0"/></radialGradient>
+<radialGradient id="gWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9a77d" stop-opacity=".42"/><stop offset="1" stop-color="#c9a77d" stop-opacity="0"/></radialGradient>
+<radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="fSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="fSoft4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter><clipPath id="billClip"><path d="M450,404C470,390 530,390 550,404C588,420 614,452 616,486C596,512 562,540 528,550C528,584 516,616 500,626C484,616 472,584 472,550C438,540 404,512 384,486C386,452 412,420 450,404Z"/></clipPath></defs>
+  <path d="M450,404C470,390 530,390 550,404C588,420 614,452 616,486C596,512 562,540 528,550C528,584 516,616 500,626C484,616 472,584 472,550C438,540 404,512 384,486C386,452 412,420 450,404Z" fill="url(#gBill)"/>
+  <g clip-path="url(#billClip)">
+    <path d="M384,486C404,512 438,540 472,550C472,584 484,616 500,626C516,616 528,584 528,550C562,540 596,512 616,486" stroke="#d9701a" stroke-opacity=".45" stroke-width="22" fill="none" filter="url(#fSoft4)"/>
+    <path d="M480,560C484,596 492,614 500,620C508,614 516,596 520,560" stroke="#c45e14" stroke-opacity=".18" stroke-width="10" fill="none" filter="url(#fSoft4)"/>
+    <ellipse cx="470" cy="432" rx="44" ry="20" fill="#fff" opacity=".6" filter="url(#fSoft4)"/>
+    <path d="M404,450C440,466 470,470 500,470C530,470 560,466 596,450" stroke="#e98f2a" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M450,404C470,390 530,390 550,404C588,420 614,452 616,486C596,512 562,540 528,550C528,584 516,616 500,626C484,616 472,584 472,550C438,540 404,512 384,486C386,452 412,420 450,404Z" fill="none" stroke="#c4691a" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="476" cy="440" rx="8" ry="5.5" fill="#b4601a" transform="rotate(-18 476 440)"/>
+  <ellipse cx="524" cy="440" rx="8" ry="5.5" fill="#b4601a" transform="rotate(18 524 440)"/>
+</svg>

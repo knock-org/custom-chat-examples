@@ -1,0 +1,269 @@
+/* "Hidden" layers rest at opacity .001, not 0: Chrome paints a layer only once its opacity is above 0, so a layer
+   kept at .001 (nothing reaches the screen) is painted when the dialog opens and is ready the frame it is shown. */
+/* The eagle takeover theme. Layers, bottom to top: scrim, shadow, feathers (back), swoop, head, feathers (front),
+   column (caption card + composer), top bar, fly. Only transform and opacity animate.
+   Every element the loop in motion.js writes is a compositor layer for as long as the dialog is shown (a fixed
+   will-change, never switched on and off), so a state change never re-rasterises anything. */
+.ea-root {
+  --ea-card: #fbf8f1; --ea-ink: #17150f; --ea-muted: #5d584c; --ea-line: rgba(23, 21, 15, .12);
+  --ea-brand: #2f45c8; --ea-brand-ink: #fff; --ea-brand-tint: #e6e9fa; --ea-tab: #17150f; --ea-tab-ink: #fbf8f1;
+  --ea-beak: #f2b63a; --ea-raised: #fff;
+  --ea-out: cubic-bezier(.2, .8, .2, 1); --ea-in: cubic-bezier(.5, 0, .9, .4); --ea-snap: cubic-bezier(.2, 1.4, .4, 1);
+  position: fixed; inset: 0; z-index: 2147483000; outline: none; color: var(--ea-ink);
+  overflow: hidden; overflow: clip; /* knock: nothing below the screen to pan to under an iOS keyboard; clip is never scrolled */
+  font: 15px/1.45 Geist, system-ui, sans-serif; -webkit-tap-highlight-color: transparent;
+}
+/* knock: dark follows the host page's theme class (html.dark) first, the OS only when the page sets none */
+html.dark .ea-root { --ea-card: #14161a; --ea-ink: #f1ede4; --ea-muted: #a9a394; --ea-line: rgba(241, 237, 228, .14); --ea-brand: #8e9dff; --ea-brand-ink: #0d1030; --ea-brand-tint: #252b52; --ea-tab: #f1ede4; --ea-tab-ink: #14161a; --ea-raised: #1c1f25; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) .ea-root { --ea-card: #14161a; --ea-ink: #f1ede4; --ea-muted: #a9a394; --ea-line: rgba(241, 237, 228, .14); --ea-brand: #8e9dff; --ea-brand-ink: #0d1030; --ea-brand-tint: #252b52; --ea-tab: #f1ede4; --ea-tab-ink: #14161a; --ea-raised: #1c1f25; }
+}
+.ea-root[hidden] { display: none; }
+.ea-root > * { position: absolute; }
+.ea-root :focus-visible { outline: 3px solid var(--ea-brand); outline-offset: 2px; }
+.ea-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ea-scrim { inset: -24px; background: linear-gradient(to top, rgba(26, 15, 7, .94), rgba(26, 15, 7, .82) 55%, rgba(26, 15, 7, .74)); opacity: .001; will-change: opacity, transform; }
+@media (prefers-reduced-transparency: reduce) { .ea-scrim { background: rgba(26, 15, 7, .92); } }
+.ea-shadow { left: 0; top: 0; width: 150vmax; height: calc(150vmax * 9 / 16); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.ea-fx, .ea-swoop, .ea-fly { inset: 0; pointer-events: none; overflow: hidden; }
+.ea-feather { position: absolute; left: 0; top: 0; pointer-events: none; user-select: none; will-change: transform; }
+.ea-flier { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+.ea-flier > * { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; will-change: transform; }
+.ea-flier .ea-wl { transform-origin: 44.5% 47.5%; }
+.ea-flier .ea-wr { transform-origin: 55.5% 47.5%; }
+.ea-flier .ea-talons { transform-origin: 50% 66%; opacity: 0; }
+
+/* The head: a square box of side S and three nested wrappers. lift = the pose, pose = looking and every gesture
+   as one transform (both written by the loop), breath = a CSS loop that runs for as long as the dialog is shown. */
+.ea-head { left: var(--hx); top: var(--hy); width: var(--S); height: var(--S); pointer-events: none; will-change: transform; }
+.ea-head div { position: absolute; }
+.ea-lift, .ea-pose, .ea-breath { inset: 0; }
+.ea-lift { transform-origin: 50% 0; will-change: transform, opacity; }
+.ea-pose { transform-origin: 50% 72%; will-change: transform; }
+.ea-breath { transform-origin: 50% 100%; animation: ea-breathe 4.2s ease-in-out infinite alternate; }
+@keyframes ea-breathe { to { transform: scaleY(1.014); } }
+/* The breath holds still while the head travels in from or out to below the window (it resumes where it stopped, so
+   nothing jumps). While an ancestor's transform is animated by the compositor, Chrome will not draw a frame in which one of
+   the layers under it has no tiles yet, and the two eyelid layers lose theirs whenever the whole head is off screen: on a
+   reopen while the dialog was still closing, the frame in which the eyes crossed the window's edge was skipped, every time. */
+.ea-root[data-phase="entering"] .ea-breath, .ea-root[data-phase="closing"] .ea-breath { animation-play-state: paused; }
+.ea-hero { position: absolute; display: block; user-select: none; }
+.ea-clip { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+/* The face (spec 0.0): every piece is its own layer, placed by stage.js in box units and moved by the loop with one
+   transform each. Eyes: the iris looks; over it, clipped to the eye, the lower lid, the upper lid and the third eyelid. */
+.ea-head img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
+.ea-eye .ea-iris, .ea-lid img { inset: 0; width: 100%; height: 100%; will-change: transform; }
+.ea-head .ea-lid { inset: 0; clip-path: circle(45.5% at 50% 50%); }
+.ea-ulid { transform: translate3d(0, -80%, 0); }
+.ea-lowlid { transform: translate3d(0, 62%, 0); }
+.ea-nict { position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(110% 90% at 45% 38%, rgba(255, 251, 243, .8), rgba(246, 236, 220, .78) 62%, rgba(226, 210, 188, .82)); box-shadow: inset -3px 0 0 rgba(122, 82, 52, .35); will-change: transform; }
+.ea-eye-l .ea-nict { transform: translateX(110%); }
+.ea-eye-r .ea-nict { transform: translateX(-110%); }
+.ea-brow { will-change: transform; }
+.ea-beak img { inset: 0; width: 100%; height: 100%; }
+.ea-beak .ea-jaw { will-change: transform; }
+.ea-arcs { left: 63%; top: 47%; width: 9%; height: 12%; opacity: .001; transition: opacity .2s; will-change: opacity; }
+.ea-arcs i { position: absolute; left: 0; top: 50%; border: 3px solid rgba(251, 248, 241, .85); border-left: 0; border-top-color: transparent; border-bottom-color: transparent; border-radius: 0 50% 50% 0; transform: translateY(-50%); opacity: .001; }
+.ea-arcs i:nth-child(1) { width: 30%; height: 40%; }
+.ea-arcs i:nth-child(2) { width: 60%; height: 70%; left: 4%; }
+.ea-arcs i:nth-child(3) { width: 90%; height: 100%; left: 8%; }
+.ea-root[data-talking="tally"] .ea-arcs { opacity: 1; }
+.ea-arcs i { animation: ea-arc 0.9s ease-out infinite; } /* always running: only the group's opacity changes, so nothing restarts */
+.ea-arcs i:nth-child(2) { animation-delay: .15s; }
+.ea-arcs i:nth-child(3) { animation-delay: .3s; }
+@keyframes ea-arc { 0% { opacity: .001; } 30% { opacity: .9; } 100% { opacity: .001; } }
+.ea-headset-wrap { inset: 0; opacity: .001; will-change: transform, opacity; }
+.ea-headset-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ea-notes { left: 74%; top: 30%; width: 6%; height: 6%; }
+.ea-notes img { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; }
+.ea-bird-wrap { left: 56%; top: -4.4%; width: 12%; height: 13.2%; opacity: .001; will-change: opacity; }
+.ea-bird-fly, .ea-bird-squash, .ea-bird-face { inset: 0; }
+.ea-bird-fly, .ea-bird-squash { will-change: transform; }
+.ea-bird-squash { transform-origin: 50% 94%; }
+.ea-bird-face { transition: transform .18s; }
+.ea-root[data-bird-listen] .ea-bird-face { transform: scaleX(-1); }
+.ea-bird-face img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ea-bird-face .ea-bw { width: 60%; height: 36%; top: 42%; opacity: 0; }
+.ea-bird-face .ea-bw-l { left: -42%; transform-origin: 100% 50%; }
+.ea-bird-face .ea-bw-r { left: 82%; transform-origin: 0 50%; transform: scaleX(-1); }
+.ea-root[data-bird-flying] .ea-bw { opacity: 1; animation: ea-flap .09s linear infinite alternate; }
+.ea-root[data-bird-flying] .ea-bw-r { animation-name: ea-flap-r; }
+@keyframes ea-flap { from { transform: rotate(-35deg); } to { transform: rotate(30deg); } }
+@keyframes ea-flap-r { from { transform: scaleX(-1) rotate(-35deg); } to { transform: scaleX(-1) rotate(30deg); } }
+.ea-rig { inset: 0; display: none; }
+.ea-root[data-debug] .ea-rig { display: block; }
+.ea-rig i { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #ff2d55; box-shadow: 0 0 0 2px #fff; }
+.ea-rig i::after { content: attr(data-n); position: absolute; left: 14px; top: -4px; font: 600 11px/1 ui-monospace, Menlo, monospace; color: #fff; background: #000a; padding: 2px 4px; white-space: nowrap; }
+.ea-rig b { position: absolute; border: 1.5px dashed #ff2d55; }
+.ea-state { left: 12px; bottom: 12px; font: 12px/1.3 ui-monospace, Menlo, monospace; color: #ffd75e; background: #000c; padding: 6px 8px; border-radius: 6px; display: none; pointer-events: none; }
+.ea-root[data-debug] .ea-state { display: block; }
+
+/* The column: the caption card (a window onto the real log) and the composer. Always above the art.
+   The card's size is two transforms: .ea-card-clip carries its bottom edge (a fixed clip that moves with it) and
+   .ea-card-move its top edge (the background, the log and the name tab ride on it). See stage.js. */
+.ea-col { inset: 0; pointer-events: none; opacity: .001; will-change: transform, opacity; }
+.ea-cardwrap { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
+.ea-card-shadow { position: absolute; left: var(--card-left); width: var(--card-w); top: 0; height: 0; }
+.ea-sh { position: absolute; left: -160px; right: -160px; overflow: hidden; will-change: transform; }
+.ea-sh i { position: absolute; left: 160px; right: 160px; height: 100px; border-radius: 18px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .06); }
+.ea-sh-t { top: -160px; height: 208px; } .ea-sh-t i { top: 160px; }
+.ea-sh-m { top: 0; height: 4px; transform-origin: 50% 0; } .ea-sh-m i { top: -48px; }
+.ea-sh-b { top: -48px; height: 248px; } .ea-sh-b i { top: -52px; }
+.ea-card { position: absolute; left: var(--card-left); width: var(--card-w); pointer-events: auto; }
+.ea-card-clip { position: absolute; inset: 0; clip-path: inset(-80px 0 0 0 round 0 0 18px 18px); will-change: transform; }
+.ea-card-move { position: absolute; inset: 0; will-change: transform; }
+.ea-card-bg { position: absolute; inset: 0; background: var(--ea-card); border-radius: 18px 18px 0 0; } /* the clip rounds the bottom corners */
+.ea-tail { position: absolute; width: 34px; height: 30px; left: 0; top: 0; transform-origin: 100% 50%; pointer-events: none; opacity: .001; will-change: transform, opacity; }
+.ea-tail path { fill: var(--ea-card); }
+.ea-log { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 30px 26px 16px; overscroll-behavior: contain; border-radius: 18px; scrollbar-width: thin; scrollbar-color: var(--ea-line) transparent; }
+.ea-log:focus-visible { outline-offset: -3px; }
+.ea-tab { position: absolute; left: 18px; top: 0; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100% - 150px);
+  background: var(--ea-tab); color: var(--ea-tab-ink); font: 600 11.5px/1 Geist, sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 8px 12px 8px 10px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ea-tab-mark { width: 9px; height: 9px; background: var(--ea-beak); flex: none; }
+.ea-tab img { width: 20px; height: 20px; border-radius: 50%; flex: none; margin: -4px 0; }
+.ea-pill { position: absolute; right: 16px; top: 0; transform: translateY(-50%); height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ea-line); background: var(--ea-raised); color: var(--ea-ink); font: 500 13px Geist, sans-serif; cursor: pointer; display: none; align-items: center; gap: 6px; }
+.ea-card[data-earlier] .ea-earlier, .ea-card[data-size="tall"] .ea-latest { display: inline-flex; }
+.ea-card[data-size="tall"] .ea-earlier { display: none; }
+.ea-more { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); background: var(--ea-ink); color: var(--ea-card); border: 0; }
+.ea-card[data-more] .ea-more { display: inline-flex; }
+.ea-msg { margin: 0 0 14px; overflow-wrap: anywhere; }
+.ea-msg:last-child { margin-bottom: 0; }
+.ea-ai { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 28px; }
+.ea-ai p, .ea-ai ul, .ea-ai ol { margin: 0 0 10px; }
+.ea-ai > :last-child { margin-bottom: 0; }
+.ea-ai ul, .ea-ai ol { padding-left: 1.2em; }
+.ea-ai a { color: var(--ea-brand); text-underline-offset: 3px; }
+.ea-ai code { font: 14.5px ui-monospace, Menlo, monospace; background: var(--ea-brand-tint); padding: 1px 5px; border-radius: 4px; }
+/* knock: md.js classes scoped to the dialog, so they cannot style the host page */
+.ea-root .md-pre { margin: 0 0 10px; background: #17150f; color: #f1ede4; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+.ea-root .md-pre code { background: none; padding: 0; font: inherit; color: inherit; }
+.ea-root .md-table { overflow-x: auto; margin: 0 0 10px; border: 1px solid var(--ea-line); border-radius: 10px; }
+.ea-root .md-table table { border-collapse: collapse; width: 100%; font: 14px/1.4 Geist, sans-serif; font-variant-numeric: tabular-nums; }
+.ea-root .md-table th, .ea-root .md-table td { padding: 7px 10px; border-bottom: 1px solid var(--ea-line); text-align: left; white-space: nowrap; }
+.ea-root .md-table tr:last-child > * { border-bottom: 0; }
+.ea-root .md-table thead th { font-weight: 600; font-size: 12.5px; color: var(--ea-muted); }
+.ea-root .md-table tbody th { font-weight: 500; }
+.ea-me { margin-left: auto; width: fit-content; max-width: 86%; background: var(--ea-brand-tint); color: var(--ea-ink); border-radius: 16px 16px 4px 16px; padding: 9px 14px; font: 16px/24px Geist, sans-serif; }
+.ea-me[data-failed] { box-shadow: inset 0 0 0 1.5px #c2412d; }
+.ea-failed { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: -8px 0 14px; font: 13px Geist, sans-serif; color: #b03a26; }
+.ea-failed button { font: 600 13px Geist, sans-serif; color: var(--ea-brand); background: none; border: 0; padding: 12px 4px; cursor: pointer; }
+/* the type-out: the loop adds .on to each word when its time comes; no animations, no layers */
+.ea-typing-out .w, .ea-typing-out .wb { opacity: 0; }
+.ea-typing-out .wb { transition: opacity .24s ease-out; }
+.ea-typing-out .on, .ea-typing-out.ea-done .w, .ea-typing-out.ea-done .wb { opacity: 1; }
+@keyframes ea-wb { from { opacity: 0; } to { opacity: 1; } }
+.ea-fade-in { animation: ea-wb .3s ease-out both; }
+.ea-join { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; padding: 10px 12px; border-radius: 12px; background: var(--ea-brand-tint); font: 14px/1.35 Geist, sans-serif; }
+.ea-join img { width: 36px; height: 36px; border-radius: 50%; flex: none; }
+.ea-join b { font-weight: 600; }
+.ea-join span { color: var(--ea-muted); }
+.ea-status { font: 14px Geist, sans-serif; color: var(--ea-muted); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+.ea-typing { display: flex; align-items: center; gap: 12px; height: 30px; margin: 0 0 6px; }
+.ea-typing img { width: 15px; height: 15px; animation: ea-feather-bob 1.1s ease-in-out infinite; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .35)); }
+.ea-typing img:nth-child(2) { animation-delay: .18s; }
+.ea-typing img:nth-child(3) { animation-delay: .36s; }
+@keyframes ea-feather-bob { 0%, 100% { transform: translateY(3px) rotate(-12deg); } 50% { transform: translateY(-5px) rotate(14deg); } }
+.ea-typing-text { font: 14px Geist, sans-serif; color: var(--ea-muted); }
+.ea-root:not([data-calm]) .ea-typing-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ea-root[data-calm] .ea-typing img { display: none; }
+.ea-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 6px; }
+.ea-chip { min-height: 44px; border-radius: 999px; border: 1.5px solid var(--ea-brand); background: transparent; color: var(--ea-brand); font: 500 15px Geist, sans-serif; padding: 0 16px 0 8px; display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
+.ea-chip .n { width: 26px; height: 26px; border-radius: 50%; background: var(--ea-brand-tint); font-size: 12.5px; font-weight: 600; display: grid; place-items: center; }
+.ea-chip:hover { background: var(--ea-brand-tint); }
+.ea-chip[aria-disabled="true"] { opacity: .45; cursor: default; }
+.ea-root[data-place="stacked"] .ea-chips { flex-direction: column; }
+.ea-root[data-place="stacked"] .ea-chip { width: 100%; min-height: 48px; border-radius: 12px; }
+.ea-unavail { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #f6e1db; color: #6d2416; font: 14px Geist, sans-serif; }
+.ea-unavail button { font: 600 14px Geist, sans-serif; background: #6d2416; color: #fff; border: 0; border-radius: 999px; min-height: 36px; padding: 0 14px; cursor: pointer; }
+
+.ea-book { border: 1px solid var(--ea-line); border-radius: 14px; padding: 16px; background: var(--ea-raised); font: 15px/1.4 Geist, sans-serif; margin: 0 0 12px; position: relative; }
+.ea-book-title { font-weight: 600; font-size: 16px; margin: 0; }
+.ea-book-sub { color: var(--ea-muted); margin: 2px 0 12px; font-size: 13.5px; }
+.ea-day { font-size: 12.5px; font-weight: 600; color: var(--ea-muted); text-transform: uppercase; letter-spacing: .08em; margin: 10px 0 6px; }
+.ea-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ea-slot { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--ea-line); background: transparent; color: var(--ea-ink); font: 500 15px Geist, sans-serif; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ea-slot:hover { border-color: var(--ea-brand); }
+.ea-slot[aria-pressed="true"] { background: var(--ea-brand); border-color: var(--ea-brand); color: var(--ea-brand-ink); }
+.ea-book-form { display: grid; gap: 8px; margin-top: 14px; }
+.ea-book label { font-size: 13.5px; font-weight: 500; }
+.ea-book input { font: 16px Geist, sans-serif; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--ea-line); padding: 0 12px; background: var(--ea-card); color: var(--ea-ink); }
+.ea-book .ea-err { color: #b03a26; font-size: 13px; margin: 0; }
+.ea-btn { min-height: 44px; border-radius: 999px; border: 0; background: var(--ea-brand); color: var(--ea-brand-ink); font: 600 15px Geist, sans-serif; cursor: pointer; padding: 0 18px; }
+.ea-confirm { text-align: left; }
+.ea-confirm h3 { margin: 8px 0 4px; font: 600 20px 'Source Serif 4', Georgia, serif; outline: none; }
+.ea-confirm p { margin: 0 0 2px; }
+.ea-confirm .ea-muted { color: var(--ea-muted); font-size: 13.5px; margin-top: 6px; }
+.ea-check { width: 34px; height: 34px; border-radius: 50%; background: var(--ea-brand); color: var(--ea-brand-ink); display: grid; place-items: center; }
+.ea-feather-landed { left: auto; top: 10px; right: 18px; width: 22px; transform-origin: 50% 90%; rotate: 28deg; }
+
+.ea-composer { position: absolute; left: var(--card-left); width: var(--card-w); bottom: var(--composer-bottom); min-height: var(--composer-h); pointer-events: auto;
+  display: flex; align-items: flex-end; gap: 8px; background: var(--ea-card); border-radius: 28px; padding: 6px 6px 6px 20px; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .65), 0 0 0 1px rgba(0, 0, 0, .06); }
+.ea-composer:focus-within { box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .65), 0 0 0 3px var(--ea-brand); }
+.ea-composer textarea { flex: 1; border: 0; background: transparent; resize: none; font: 17px/24px Geist, sans-serif; color: var(--ea-ink); padding: 10px 0; height: 44px; max-height: 116px; outline: none; }
+.ea-composer textarea::placeholder { color: var(--ea-muted); }
+.ea-test { flex: none; align-self: center; margin-right: 8px; padding: 2px 9px; border-radius: 999px; background: #f5b83d; color: #1b1406; font: 700 12px/18px Geist, sans-serif; letter-spacing: .02em; } /* knock */
+.ea-send { width: 44px; height: 44px; border-radius: 50%; background: var(--ea-brand); color: var(--ea-brand-ink); border: 0; display: grid; place-items: center; cursor: pointer; flex: none; }
+.ea-send:disabled, .ea-composer textarea:disabled { opacity: .5; cursor: not-allowed; }
+.ea-topbar { top: var(--tb-top); right: var(--tb-right); display: flex; gap: 8px; opacity: .001; will-change: transform, opacity; }
+.ea-topbar button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); background: #1b1d22; color: #f1ede4; display: grid; place-items: center; cursor: pointer; }
+.ea-topbar button[aria-pressed="true"] { background: #f1ede4; color: #1b1d22; }
+.ea-fly-msg { position: absolute; left: 0; top: 0; background: var(--ea-brand-tint); color: var(--ea-ink); border-radius: 16px 16px 4px 16px; padding: 9px 14px; font: 16px/24px Geist, sans-serif; white-space: nowrap; will-change: transform; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+
+/* Phone ("stacked") placement */
+.ea-root[data-place="stacked"] .ea-ai { font-size: 17px; line-height: 26px; }
+.ea-root[data-place="stacked"] .ea-log { padding: 28px 18px 14px; }
+.ea-root[data-place="stacked"] .ea-composer { border-radius: 26px; }
+.ea-root[data-nohead] .ea-head { display: none; }
+
+/* Calm mode (reduced motion or Pause animation): no motion anywhere. Pausing holds the head where it is; it does not jump back. */
+.ea-root[data-calm] .ea-breath, .ea-root[data-calm] .ea-arcs i { animation-play-state: paused !important; }
+.ea-root[data-calm] .ea-arcs { opacity: 0 !important; }
+.ea-root[data-hidden] *, .ea-root[data-hidden] { animation-play-state: paused !important; }
+
+/* The launcher: the eagle's eye, blinking its third eyelid */
+/* A tap on a phone paints the browser's own highlight box over the button for a moment, under the opening dialog: off, the dialog is the answer to the tap. */
+body:has(> .ea-launcher) :is([data-knock-chat], [data-knock-send]), .ea-launcher { -webkit-tap-highlight-color: transparent; } /* knock: only on a page that runs Eagle */
+.ea-launcher { position: fixed; right: 24px; bottom: 24px; z-index: 2147482000; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; cursor: pointer; transform-origin: 85% 50%; }
+.ea-launcher[hidden] { display: none; }
+.ea-launcher-eye { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; position: relative; background: #f1eee7; box-shadow: 0 12px 30px rgba(20, 16, 8, .35), 0 0 0 3px #fbf8f1, 0 0 0 4px rgba(0, 0, 0, .1); }
+.ea-launcher-eye img { width: 100%; height: 100%; display: block; }
+.ea-launcher .ea-lid { position: absolute; display: block; left: 14.5%; top: 14.5%; width: 71%; height: 71%; border-radius: 50%; overflow: hidden; }
+.ea-launcher .ea-lid i { position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(120% 90% at 50% 40%, rgba(240, 244, 247, .9), rgba(206, 216, 226, .88) 60%, rgba(170, 182, 194, .86)); transform: translateX(110%); animation: ea-launch-blink 5.4s infinite; }
+@keyframes ea-launch-blink { 0%, 88% { transform: translateX(110%); } 91%, 92.5% { transform: translateX(0); } 95.5%, 100% { transform: translateX(110%); } }
+.ea-launcher-pill { order: -1; background: #17150f; color: #fbf8f1; font: 600 14px Geist, sans-serif; padding: 11px 15px; border-radius: 999px; box-shadow: 0 10px 24px rgba(20, 16, 8, .25); }
+.ea-launcher:focus-visible { outline: none; }
+/* the plain panel (index.html): shown only when the theme cannot start */
+.ea-plain { position: fixed; inset: 0; z-index: 2147483001; display: grid; place-items: end center; padding: 24px 16px; background: rgba(26, 15, 7, .6); font: 16px/1.5 Geist, system-ui, sans-serif; }
+.ea-plain[hidden] { display: none; }
+.ea-plain-card { width: min(440px, 100%); background: #fbf8f1; color: #17150f; border-radius: 18px; padding: 22px 24px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6); }
+.ea-plain-card p { margin: 0 0 12px; }
+.ea-plain-tab { font: 600 11.5px/1 Geist, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.ea-plain-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.ea-plain-actions button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(23, 21, 15, .14); background: #fff; font: 500 15px Geist, sans-serif; cursor: pointer; }
+.ea-plain-actions button:first-child { background: #2f45c8; color: #fff; border-color: transparent; }
+.ea-launcher:focus-visible .ea-launcher-eye { box-shadow: 0 0 0 3px #fbf8f1, 0 0 0 6px #2f45c8; }
+@media (max-width: 600px) { .ea-launcher { right: 16px; bottom: 16px; } .ea-launcher-eye { width: 56px; height: 56px; } }
+@media (prefers-reduced-motion: reduce) { .ea-launcher .ea-lid i { animation: none; } }
+
+/* The prototype's QA strip, outside the chat. knock: scoped to its own aside, `.qa` alone is too generic for a host page */
+aside.qa[aria-label="Prototype controls"] { position: fixed; left: 12px; top: 12px; z-index: 2147483600; font: 12px/1.2 ui-monospace, Menlo, monospace; }
+aside.qa[aria-label="Prototype controls"] button { display: block; background: #111; color: #ffd75e; border: 1px solid rgba(255, 215, 94, .35); border-radius: 6px; padding: 7px 10px; cursor: pointer; min-height: 30px; text-align: left; font: inherit; }
+aside.qa[aria-label="Prototype controls"] .qa-body { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+aside.qa[aria-label="Prototype controls"][data-open="false"] .qa-body { display: none; }
+aside.qa[aria-label="Prototype controls"] button[aria-pressed="true"] { background: #ffd75e; color: #111; }
+
+/* knock: the live path. Actions are the stage's choice buttons without the number; a sending message is faded;
+   images sit in the reply; an edit is noted */
+.ea-root .ea-chip.ea-action { padding: 0 16px; }
+.ea-root .ea-chip.ea-action[data-primary] { background: var(--ea-brand); color: var(--ea-brand-ink); }
+.ea-root .ea-actions { margin: 6px 0 0; }
+.ea-root .ea-me[data-sending] { opacity: .6; }
+.ea-root .ea-img { display: block; max-width: 100%; max-height: 240px; height: auto; border-radius: 10px; margin: 0 0 10px; }
+.ea-root .ea-imglink { margin: 0 0 10px; }
+.ea-root .ea-edited { font: 13px Geist, sans-serif; color: var(--ea-muted); }
+/* knock: a host page's CSS reset (Tailwind's) takes the list markers away: put them back */
+.ea-root .ea-ai ul { list-style: disc; }
+.ea-root .ea-ai ol { list-style: decimal; }
+/* knock: the composer draws its own focus ring, so the field inside it does not draw a second one */
+.ea-root .ea-composer textarea:focus-visible { outline: none; }

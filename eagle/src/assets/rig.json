@@ -1,0 +1,38 @@
+{
+  "measured": false,
+  "note": "Nominal values from spec 2.2, which the hero prompt asks for. No hero exists yet, so nothing here was measured. Measure again on the final hero: tools/eagle_assets.py grid, then rig.",
+  "unit": "fraction of the hero square, from its top-left",
+  "anchors": {
+    "crown": [0.5, 0.08],
+    "eyeL": [0.405, 0.36],
+    "eyeR": [0.595, 0.36],
+    "mouth": [0.5, 0.56],
+    "beakTip": [0.5, 0.62],
+    "beakBox": [0.38, 0.4, 0.62, 0.7],
+    "pivot": [0.5, 0.72],
+    "perch": [0.57, 0.085],
+    "earL": [0.25, 0.38],
+    "earR": [0.75, 0.38],
+    "headBox": [0.24, 0.08, 0.76, 0.72]
+  },
+  "eyeRadius": [0.04, 0.034],
+  "headWidth": 0.52,
+  "beakHinge": null,
+  "derived": {
+    "headBox": "cheeks at 0.50 plus and minus half of headWidth, crown to pivot; not in the spec's table",
+    "beakHinge": "not set: in a front view the lower beak is hidden behind the hook, so the page swaps beak sprite frames inside beakBox and rotates nothing (spec 0, Talking)"
+  },
+  "px1280": {
+    "crown": [640, 102],
+    "eyeL": [518, 461],
+    "eyeR": [762, 461],
+    "mouth": [640, 717],
+    "beakTip": [640, 794],
+    "beakBox": [486, 512, 794, 896],
+    "pivot": [640, 922],
+    "perch": [730, 109],
+    "earL": [320, 486],
+    "earR": [960, 486],
+    "headBox": [307, 102, 973, 922]
+  }
+}

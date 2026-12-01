@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask bar: Webflow example</title>
+
+    <!-- 1. Your Knock tag. A Webflow site that uses Knock already has it. -->
+    <script src="https://js.knock-ai.com/YOUR_TAG_ID.js" async></script>
+
+    <!-- 2. The Ask bar's stylesheet. On your site: the jsDelivr URL from the README. -->
+    <link rel="stylesheet" href="../dist/ask-bar.css" />
+
+    <!-- The page itself: only for this example. -->
+    <style>
+      body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #0f1222; background: #f7f7fb; }
+      main { max-width: 880px; margin: 0 auto; padding: 96px 24px 200px; }
+      .eyebrow { color: #3252ff; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; }
+      h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.03em; margin: 12px 0 16px; }
+      .lead { font-size: 19px; color: #4b5064; max-width: 600px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+      .ctas button { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 999px; border: 1px solid #d9dbe5; background: #fff; cursor: pointer; }
+      .ctas button.primary { background: #0f1222; color: #fff; border-color: #0f1222; }
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 64px; }
+      .card { background: #fff; border: 1px solid #e6e7ef; border-radius: 16px; padding: 20px; }
+      .card h3 { margin: 0 0 6px; font-size: 16px; }
+      .card p { margin: 0 0 14px; color: #4b5064; font-size: 14px; }
+      .card a { color: #3252ff; font-weight: 600; font-size: 14px; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Acme for revenue teams</p>
+      <h1>Turn every website visit into a conversation.</h1>
+      <p class="lead">Ask about pricing, integrations or security. The answers you wrote show at once, and anything else goes to our AI agent.</p>
+
+      <!-- 3. Buttons. data-knock-ask shows a prewritten answer. data-knock-chat (+ data-knock-send) goes to the agent. -->
+      <div class="ctas">
+        <button data-knock-ask="pricing">How does pricing work?</button>
+        <button data-knock-ask="crm">Which CRMs do you support?</button>
+        <button class="primary" data-knock-chat data-knock-send="I'd like a demo.">Book a demo</button>
+      </div>
+
+      <!-- 4. The "Ask AI" pill. Hover a card (or long-press it on a phone): the pill floats to its corner.
+              data-knock-about: the subject. data-knock-about-answer: open that prewritten answer instead of a question.
+              data-knock-ask-zone: between the cards, the pill trails the pointer. -->
+      <div class="cards" data-knock-ask-zone>
+        <div class="card" data-knock-about="security" data-knock-about-answer="security">
+          <h3>Security</h3>
+          <p>SOC 2 Type II, SSO and data residency.</p>
+          <a href="#" data-knock-ask="security">Ask about security →</a>
+        </div>
+        <div class="card" data-knock-about="integrations" data-knock-about-answer="crm">
+          <h3>Integrations</h3>
+          <p>HubSpot, Salesforce, Slack and more.</p>
+          <a href="#" data-knock-ask="crm">Ask about integrations →</a>
+        </div>
+        <div class="card" data-knock-about="lead routing">
+          <h3>Lead routing</h3>
+          <p>Every lead goes to the right rep, with no answer written: the pill fills a question for the agent.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- 5. An answer written in the page (in Webflow: a hidden Rich Text, or a CMS Collection item). -->
+    <div data-knock-answer="security" data-knock-question="Is my data secure?" style="display: none">
+      <p><strong>Yes.</strong> Acme is SOC 2 Type II audited, supports SSO (SAML and OIDC), and keeps your data in the region you choose.</p>
+      <p>Read more on our <a href="https://example.com/security">security page</a>.</p>
+    </div>
+
+    <!-- 6. The config. The answers here are Markdown. -->
+    <script type="application/json" id="knock-ask-bar">
+      {
+        "magicLinkId": "YOUR_MAGIC_LINK_ID",
+        "title": "Ask Acme",
+        "subtitle": "Our AI agent answers. A teammate can join.",
+        "placeholder": "Ask Acme anything…",
+        "agentName": "Acme AI",
+        "brandName": "Acme",
+        "starters": ["Can I see a demo?"],
+        "answers": {
+          "pricing": {
+            "question": "How does pricing work?",
+            "answer": "Acme is priced **per seat**, billed yearly.\n- **Starter**: up to 5 seats\n- **Growth**: unlimited seats and the CRM sync\n\nWrite a question below to get a quote for your team."
+          },
+          "crm": {
+            "question": "Which CRMs do you support?",
+            "answer": "**HubSpot** and **Salesforce**, both ways: new leads go in, and owners come back to route them. See the [integrations](https://example.com/integrations)."
+          }
+        }
+      }
+    </script>
+
+    <!-- 7. The Ask bar's script. On your site: the jsDelivr URL from the README. -->
+    <script src="../dist/ask-bar.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eagle: Webflow example</title>
+
+    <!-- 1. Your Knock tag. A Webflow site that uses Knock already has it. -->
+    <script src="https://js.knock-ai.com/YOUR_TAG_ID.js" async></script>
+
+    <!-- The page itself: only for this example. -->
+    <style>
+      body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #17150f; background: #fbf8f1; }
+      main { max-width: 880px; margin: 0 auto; padding: 96px 24px 200px; }
+      .eyebrow { color: #c2410c; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; }
+      h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.03em; margin: 12px 0 16px; }
+      .lead { font-size: 19px; color: #5d584c; max-width: 600px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+      .ctas button { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 999px; border: 1px solid #d9d3c4; background: #fff; cursor: pointer; }
+      .ctas button.primary { background: #17150f; color: #fbf8f1; border-color: #17150f; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Acme for revenue teams</p>
+      <h1>Ask the eagle anything.</h1>
+      <p class="lead">The eagle swoops in over the page and talks with your visitors. Behind it is your Knock AI agent, and a rep who can join from Slack.</p>
+
+      <!-- 2. Buttons. data-knock-chat opens the eagle. data-knock-send also sends a first message for the visitor. -->
+      <div class="ctas">
+        <button data-knock-chat>Talk to us</button>
+        <button class="primary" data-knock-chat data-knock-send="I'd like a demo.">Book a demo</button>
+      </div>
+    </main>
+
+    <!-- 3. The config. -->
+    <script type="application/json" id="knock-eagle">
+      {
+        "magicLinkId": "YOUR_MAGIC_LINK_ID",
+        "brandName": "Acme",
+        "agentName": "Acme AI"
+      }
+    </script>
+
+    <!-- 4. The Eagle. On your site: the jsDelivr URL from the README. -->
+    <script type="module" src="../src/loader.js"></script>
+  </body>
+</html>

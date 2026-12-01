@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140"><defs>
+<radialGradient id="gHead" cx="480" cy="300" r="620" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#fffdf8"/><stop offset=".45" stop-color="#fffaf1"/><stop offset=".8" stop-color="#f3e7d4"/><stop offset="1" stop-color="#e4d1b4"/></radialGradient>
+<linearGradient id="gBody" x1="0" y1="620" x2="0" y2="1300" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#9a6237"/><stop offset=".45" stop-color="#8a5530"/><stop offset="1" stop-color="#6a3d1f"/></linearGradient>
+<radialGradient id="gSclera" cx=".46" cy=".4" r=".62">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#fbf6ee"/><stop offset="1" stop-color="#eadfcd"/></radialGradient>
+<radialGradient id="gIris" cx=".5" cy=".55" r=".55">
+  <stop offset="0" stop-color="#a0612e"/><stop offset=".55" stop-color="#7a4520"/><stop offset="1" stop-color="#4a2711"/></radialGradient>
+<linearGradient id="gBill" x1="0" y1="392" x2="0" y2="575" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#ffd166"/><stop offset=".55" stop-color="#ffb43d"/><stop offset="1" stop-color="#f08c24"/></linearGradient>
+<linearGradient id="gJaw" x1="0" y1="540" x2="0" y2="610" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#f7a33a"/><stop offset="1" stop-color="#e4821f"/></linearGradient>
+<linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fffaf1"/><stop offset=".7" stop-color="#f4e9d7"/><stop offset="1" stop-color="#ead9bf"/></linearGradient>
+<radialGradient id="gBlush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9f86" stop-opacity=".55"/><stop offset="1" stop-color="#ff9f86" stop-opacity="0"/></radialGradient>
+<radialGradient id="gWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9a77d" stop-opacity=".42"/><stop offset="1" stop-color="#c9a77d" stop-opacity="0"/></radialGradient>
+<radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="fSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="fSoft4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <path d="M-4,-4H144V70Q70,103.6 -4,70Z" fill="url(#gLid)"/>
+  <path d="M4,72.8Q70,100.8 136,72.8" stroke="#7a5234" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+</svg>

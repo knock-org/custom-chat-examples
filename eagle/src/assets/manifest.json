@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "generatedWith": "tools/eagle_assets.py",
+  "status": "svg",
+  "note": "The eagle is a layered SVG puppet drawn in code (art.js) and written here by tools/build_art.mjs. The page loads these files; if one is missing it draws the same piece from art.js.",
+  "chromaKey": {
+    "nominal": "#00B140",
+    "inPage": false,
+    "how": "keyed offline; stills ship with alpha, clips as stacked-alpha H.264 (colour on top, matte below)"
+  },
+  "sfx": {},
+  "rig": {
+    "measured": true,
+    "note": "The rig of the drawn SVG puppet (art.js RIG), in fractions of the head box.",
+    "unit": "fraction of the head box, from its top-left",
+    "anchors": {
+      "crown": [
+        0.5,
+        0.075
+      ],
+      "eyeL": [
+        0.388,
+        0.36
+      ],
+      "eyeR": [
+        0.612,
+        0.36
+      ],
+      "eyeRadius": [
+        0.07,
+        0.07
+      ],
+      "mouth": [
+        0.5,
+        0.56
+      ],
+      "beakTip": [
+        0.5,
+        0.62
+      ],
+      "beakBox": [
+        0.38,
+        0.39,
+        0.62,
+        0.64
+      ],
+      "pivot": [
+        0.5,
+        0.72
+      ],
+      "perch": [
+        0.57,
+        0.085
+      ],
+      "earL": [
+        0.22,
+        0.42
+      ],
+      "earR": [
+        0.78,
+        0.42
+      ],
+      "headWidth": 0.6
+    }
+  },
+  "files": {},
+  "art": {
+    "style": "Art direction v2 (spec 0.0): a friendly giant. Hand-drawn SVG, no generated images.",
+    "unit": "box units: 0..1000 across the head box S, from its top-left",
+    "rig": {
+      "crown": [
+        0.5,
+        0.075
+      ],
+      "eyeL": [
+        0.388,
+        0.36
+      ],
+      "eyeR": [
+        0.612,
+        0.36
+      ],
+      "eyeRadius": [
+        0.07,
+        0.07
+      ],
+      "mouth": [
+        0.5,
+        0.56
+      ],
+      "beakTip": [
+        0.5,
+        0.62
+      ],
+      "beakBox": [
+        0.38,
+        0.39,
+        0.62,
+        0.64
+      ],
+      "pivot": [
+        0.5,
+        0.72
+      ],
+      "perch": [
+        0.57,
+        0.085
+      ],
+      "earL": [
+        0.22,
+        0.42
+      ],
+      "earR": [
+        0.78,
+        0.42
+      ],
+      "headWidth": 0.6
+    },
+    "jawHinge": 486,
+    "jawDrop": 44,
+    "eyeSize": 140,
+    "layers": [
+      "hero",
+      "iris (L, R)",
+      "lid + third eyelid (L, R)",
+      "brow-l",
+      "brow-r",
+      "jaw",
+      "bill"
+    ],
+    "files": {
+      "hero": {
+        "path": "assets/eagle/hero.svg",
+        "view": {
+          "x": -170,
+          "y": 0,
+          "w": 1340,
+          "h": 1280
+        },
+        "bytes": 170051
+      },
+      "iris": {
+        "path": "assets/eagle/iris.svg",
+        "view": {
+          "L": {
+            "x": 318,
+            "y": 290,
+            "w": 140,
+            "h": 140
+          },
+          "R": {
+            "x": 542,
+            "y": 290,
+            "w": 140,
+            "h": 140
+          }
+        },
+        "bytes": 2784
+      },
+      "lid": {
+        "path": "assets/eagle/lid.svg",
+        "view": {
+          "L": {
+            "x": 318,
+            "y": 290,
+            "w": 140,
+            "h": 140
+          },
+          "R": {
+            "x": 542,
+            "y": 290,
+            "w": 140,
+            "h": 140
+          }
+        },
+        "bytes": 2529
+      },
+      "low-lid": {
+        "path": "assets/eagle/low-lid.svg",
+        "view": {
+          "L": {
+            "x": 318,
+            "y": 290,
+            "w": 140,
+            "h": 140
+          },
+          "R": {
+            "x": 542,
+            "y": 290,
+            "w": 140,
+            "h": 140
+          }
+        },
+        "bytes": 2543
+      },
+      "brow-l": {
+        "path": "assets/eagle/brow-l.svg",
+        "view": {
+          "x": 278,
+          "y": 189,
+          "w": 200,
+          "h": 110
+        },
+        "bytes": 442
+      },
+      "brow-r": {
+        "path": "assets/eagle/brow-r.svg",
+        "view": {
+          "x": 522,
+          "y": 189,
+          "w": 200,
+          "h": 110
+        },
+        "bytes": 483
+      },
+      "jaw": {
+        "path": "assets/eagle/jaw.svg",
+        "view": {
+          "x": 360,
+          "y": 370,
+          "w": 280,
+          "h": 300
+        },
+        "bytes": 3282
+      },
+      "bill": {
+        "path": "assets/eagle/bill.svg",
+        "view": {
+          "x": 360,
+          "y": 370,
+          "w": 280,
+          "h": 300
+        },
+        "bytes": 3916
+      },
+      "launcher-eye": {
+        "path": "assets/eagle/launcher-eye.svg",
+        "view": {
+          "x": 298,
+          "y": 270,
+          "w": 180,
+          "h": 180
+        },
+        "bytes": 193961
+      },
+      "flight-body": {
+        "path": "assets/eagle/flight-body.svg",
+        "view": {
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 900
+        },
+        "bytes": 10580
+      },
+      "flight-wing-l": {
+        "path": "assets/eagle/flight-wing-l.svg",
+        "view": {
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 900
+        },
+        "bytes": 8301
+      },
+      "flight-wing-r": {
+        "path": "assets/eagle/flight-wing-r.svg",
+        "view": {
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 900
+        },
+        "bytes": 8333
+      }
+    }
+  }
+}
